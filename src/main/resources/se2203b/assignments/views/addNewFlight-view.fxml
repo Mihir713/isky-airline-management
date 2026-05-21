@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane style="-fx-background-image: url('file:src/main/resources/se2203b/assignments/images/WesternBackground.png'); -fx-background-size: stretch;"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="se2203b.assignments.controller.AddNewFlightController">
+
+    <center>
+        <VBox alignment="CENTER" spacing="12.0">
+            <padding>
+                <Insets bottom="30.0" left="80.0" right="80.0" top="30.0" />
+            </padding>
+
+            <Label text="Add New Flight" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+            <Separator />
+
+            <GridPane hgap="12" vgap="10" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150" />
+                    <ColumnConstraints minWidth="250" />
+                </columnConstraints>
+
+                <Label text="Flight Number:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtFlightNumber" promptText="e.g. AC123" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Origin:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtOrigin" promptText="e.g. Toronto" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Destination:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDestination" promptText="e.g. Vancouver" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Departure Time:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDepartureTime" promptText="e.g. 2026-04-10 08:00" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Arrival Time:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtArrivalTime" promptText="e.g. 2026-04-10 11:30" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Capacity:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCapacity" promptText="e.g. 180" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Price ($):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPrice" promptText="e.g. 299.99" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label fx:id="lblStatus" text="" wrapText="true" style="-fx-text-fill: red;" />
+
+            <HBox spacing="16" alignment="CENTER">
+                <Button fx:id="btnSave" text="Save Flight" onAction="#handleSave"
+                        style="-fx-background-color: #4a90d9; -fx-text-fill: white; -fx-min-width: 120;" />
+                <Button fx:id="btnCancel" text="Cancel" onAction="#handleCancel"
+                        style="-fx-min-width: 120;" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

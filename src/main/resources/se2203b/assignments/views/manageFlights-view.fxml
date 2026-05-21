@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane style="-fx-background-image: url('file:src/main/resources/se2203b/assignments/images/WesternBackground.png'); -fx-background-size: stretch;"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="se2203b.assignments.controller.ManageFlightController">
+
+    <top>
+        <VBox>
+            <padding><Insets top="10" left="16" bottom="6" right="16"/></padding>
+            <Label text="Manage Flights" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+            <Separator />
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="10" left="16" bottom="10" right="16"/></padding>
+
+            <TableView fx:id="flightTable" VBox.vgrow="ALWAYS" prefHeight="360">
+                <columns>
+                    <TableColumn fx:id="colFlightNumber" text="Flight #"   prefWidth="90" />
+                    <TableColumn fx:id="colOrigin"       text="Origin"      prefWidth="140" />
+                    <TableColumn fx:id="colDestination"  text="Destination" prefWidth="140" />
+                    <TableColumn fx:id="colDeparture"    text="Departure"   prefWidth="160" />
+                    <TableColumn fx:id="colArrival"      text="Arrival"     prefWidth="160" />
+                    <TableColumn fx:id="colCapacity"     text="Capacity"    prefWidth="80" />
+                    <TableColumn fx:id="colPrice"        text="Price ($)"   prefWidth="90" />
+                </columns>
+                <placeholder><Label text="No flights found." /></placeholder>
+            </TableView>
+
+            <Separator />
+            <Label text="Edit Selected Flight:" style="-fx-font-weight: bold;" />
+
+            <GridPane hgap="12" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130" />
+                    <ColumnConstraints minWidth="200" />
+                    <ColumnConstraints minWidth="130" />
+                    <ColumnConstraints minWidth="200" />
+                </columnConstraints>
+
+                <Label text="Origin:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtEditOrigin" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Destination:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtEditDestination" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Departure:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtEditDeparture" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Arrival:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtEditArrival" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Capacity:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtEditCapacity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Price ($):" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtEditPrice" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <Label fx:id="lblStatus" text="" wrapText="true" />
+
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Button fx:id="btnUpdate" text="Update Flight" onAction="#handleUpdate"
+                        style="-fx-background-color: #4a90d9; -fx-text-fill: white; -fx-min-width: 120;" />
+                <Button fx:id="btnDelete" text="Delete Flight" onAction="#handleDelete"
+                        style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-min-width: 120;" />
+                <Button fx:id="btnBack" text="Back to Main" onAction="#handleBack"
+                        style="-fx-min-width: 120;" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
